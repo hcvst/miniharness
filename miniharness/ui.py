@@ -36,3 +36,8 @@ def show_result(text, n=10):
         print(dim("  " + line))
     if len(lines) > n:
         print(dim(f"  … ({len(lines) - n} more lines)"))
+
+
+def prompt(s):
+    """Bold prompt for input(); \\001/\\002 tell readline the escapes have zero width."""
+    return f"\001\033[1m\002{s}\001\033[0m\002" if COLOR else s

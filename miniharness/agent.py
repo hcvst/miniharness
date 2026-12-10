@@ -114,7 +114,7 @@ def allowed(state, name, args):
         return True
     print(tools.preview(name, args))
     try:
-        answer = input(ui.bold("Allow? [y]es / [n]o / [a]lways: ")).strip().lower()
+        answer = input(ui.prompt("Allow? [y]es / [n]o / [a]lways: ")).strip().lower()
     except EOFError:
         return False
     if answer in ("a", "always"):
