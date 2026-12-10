@@ -45,7 +45,7 @@ Greenfield repo (only intent.md / spec.md). Goal: a ~500-line Python terminal co
 Commits: one per step (2–8), each with its tests green.
 
 ## Risks
-- **Orphaned tool_call ids** (highest risk) — any path that skips a `tool` result makes the next API call fail. Mitigation: a single `finish_calls(calls, from_index, result)` helper used by every error/interrupt path; `test_agent.py` asserts every id is answered in denial, bad-JSON, unknown-tool, and interrupt cases; `session.repair` covers crashes.
+- **Orphaned tool_call ids** (highest risk) — any path that skips a `tool` result makes the next API call fail. Mitigation: invalid args, unknown tools and denials all return a result string; on Ctrl-C `agent.run_calls` reuses `session.repair(messages)` (the same function that fixes crashed transcripts on resume) to answer every still-unanswered call, so there is one source of truth; `test_agent.py` asserts every id is answered in denial, bad-JSON, unknown-tool, interrupt and step-cap cases.
 - **Ctrl-C inside `httpx` streaming / `input()`** — KeyboardInterrupt can land anywhere; the stream must be closed (context manager) and state stay consistent. Mitigation: catch only at the two phase boundaries in `run_turn`; save messages only when final.
 - **Killing bash on Ctrl-C** — the terminal's SIGINT also reaches the child unless it is in its own session; `start_new_session=True` + explicit `killpg` handles both.
 - **Provider quirks** — OpenRouter keep-alive comments, `usage` in a final chunk with empty `choices`, tool-call deltas without `index` on some providers (fallback: index 0). Default model slug `meta/muse-ember-1.1` must be verified on OpenRouter before the manual test.
