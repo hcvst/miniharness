@@ -21,7 +21,7 @@ def config():
         sys.exit(1)
     return {"key": key,
             "base_url": env("MINIHARNESS_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/"),
-            "model": env("MINIHARNESS_MODEL", "meta/muse-ember-1.1"),
+            "model": env("MINIHARNESS_MODEL", "meta/muse-ember-1.1:free"),
             "effort": env("MINIHARNESS_REASONING_EFFORT")}
 
 

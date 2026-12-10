@@ -35,7 +35,7 @@ All settings use one vendor-neutral prefix. OpenRouter is OpenAI Chat Completion
 |---|---|---|
 | `MINIHARNESS_API_KEY` | — | Falls back to `OPENROUTER_API_KEY`, then `OPENAI_API_KEY`. Missing key → error message and exit 1. |
 | `MINIHARNESS_BASE_URL` | `https://openrouter.ai/api/v1` | `/chat/completions` is appended. |
-| `MINIHARNESS_MODEL` | `meta/muse-ember-1.1` | Cheap agent-oriented model (Meta, Dec 2026). Verify the slug on OpenRouter; a `:free` variant may exist. |
+| `MINIHARNESS_MODEL` | `meta/muse-ember-1.1:free` | Cheap agent-oriented model (Meta, Dec 2026). **(decided)** OpenRouter lists only `meta/muse-ember-1.1:free` and the unpinned `meta/muse-ember` (checked 2026-12-10); the free variant is pinned to 1.1 and costs nothing, but may be rate-limited. |
 | `MINIHARNESS_REASONING_EFFORT` | unset | If set (`low`/`medium`/`high`/…), sent as `"reasoning": {"effort": ...}` (OpenRouter style). |
 
 Note: this deviates from intent.md, which names `OPENROUTER_API_KEY`; that name still works via the fallback.
