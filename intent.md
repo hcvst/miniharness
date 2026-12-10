@@ -24,7 +24,8 @@ A small, readable Python coding agent that runs in the terminal. The user chats 
 
 ### LLM provider
 - Speaks the OpenAI-compatible Chat Completions API, targeting **OpenRouter**.
-- Configured via environment variables: `OPENROUTER_API_KEY`, plus an optional model name and base URL, so any OpenAI-compatible endpoint works.
+- Configured via vendor-neutral environment variables: `MINIHARNESS_API_KEY` (falling back to `OPENROUTER_API_KEY` / `OPENAI_API_KEY`), plus optional `MINIHARNESS_MODEL`, `MINIHARNESS_BASE_URL` and `MINIHARNESS_REASONING_EFFORT`, so any OpenAI-compatible endpoint works.
+- Default model: a cheap but capable agent model (`meta/muse-ember-1.1`); good enough to exercise the harness without hiding its bugs.
 
 ### Agent loop
 - Send the conversation and tool schemas to the model. If it returns tool calls, run them (subject to permissions), add the results to the conversation and call the model again. Repeat until the model replies with no tool calls.
@@ -49,9 +50,10 @@ A small, readable Python coding agent that runs in the terminal. The user chats 
 - Read-only tools run automatically.
 - Tools that change things (`write`, `edit`, `bash`) prompt: **y**es / **n**o / **a**lways (for this tool, for the rest of the session).
 - A denial is sent back to the model as the tool result, so it can change course.
+- File tools (`read`, `write`, `edit`) refuse paths outside the current working directory.
 
 ### Session persistence
-- Each session is saved as a JSONL transcript (one message per line) under a local sessions directory.
+- Each session is saved as a JSONL transcript (one message per line) under `./.miniharness/sessions/` in the project.
 - The user can resume the latest session or a named one (e.g. `--resume [id]`).
 
 ## Non-goals (v1)
