@@ -5,7 +5,7 @@ From [intent.md](intent.md) and [spec.md](spec.md) (commit 29eeed3). The spec is
 ## Context
 Greenfield repo (only intent.md / spec.md). Goal: a ~500-line Python terminal coding agent — streaming OpenAI-compatible client (OpenRouter default), agent loop with `read`/`write`/`edit`/`bash`, y/n/always permissions, Ctrl-C interrupts, JSONL sessions with `--resume`. Built bottom-up so each layer is unit-tested before the next depends on it.
 
-**Process (per the AI-native SDLC playbook):** the first commit of the build adds this plan as `plan.md` at the repo root next to intent.md/spec.md. If implementation departs from the plan, `plan.md` is updated in the same commit as the code.
+**Process (per the AI-native SDLC playbook):** the first commit of the build adds this plan as `plan.md` next to intent.md/spec.md (originally at the repo root; since moved to `docs/01-initial/`). If implementation departs from the plan, `plan.md` is updated in the same commit as the code.
 
 ## Files that change
 | File | Purpose | ~Lines |
